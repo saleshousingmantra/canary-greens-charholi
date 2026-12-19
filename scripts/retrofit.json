@@ -1,0 +1,104 @@
+{
+  "domain": "https://canarygreenscharholi.com",
+  "rel": true,
+  "short": "Canary Greens Charholi",
+  "developer": "Aakar Realties",
+  "region": "IN-MH",
+  "placename": "Charholi, Pune, Maharashtra",
+  "phone": "+919272563026",
+  "keywords": [
+    "Canary Greens Charholi",
+    "Canary Greens",
+    "Canary Greens Charholi Pune",
+    "Aakar Realties",
+    "flats in Charholi Pune",
+    "2 BHK flats in Charholi",
+    "3 BHK flats in Charholi",
+    "Charholi new launch",
+    "Chovisawadi flats"
+  ],
+  "summary": "Canary Greens Charholi by Aakar Realties: 2 BHK (701 and 785 sq ft carpet) and 3 BHK (916 and 1,023 sq ft carpet) flats on 6 acres with 5 towers at Charholi, Chovisawadi, Pune. Starting prices ₹59.66 Lakh to ₹86.95 Lakh as shared by the developer (inclusions to be confirmed); the MahaRERA number is to be updated and should be verified on MahaRERA before booking.",
+  "key_pages": [
+    [
+      "Home",
+      "/"
+    ],
+    [
+      "Price list",
+      "/blog/canary-greens/canary-greens-charholi-price-list/"
+    ],
+    [
+      "Floor plans",
+      "/blog/canary-greens/canary-greens-charholi-floor-plans/"
+    ],
+    [
+      "RERA details",
+      "/blog/canary-greens/canary-greens-charholi-rera-details/"
+    ],
+    [
+      "Amenities",
+      "/blog/canary-greens/canary-greens-charholi-amenities/"
+    ],
+    [
+      "Project overview",
+      "/blog/canary-greens/canary-greens-charholi-overview/"
+    ],
+    [
+      "Location and connectivity",
+      "/blog/canary-greens/canary-greens-charholi-location-connectivity/"
+    ],
+    [
+      "All guides",
+      "/blog/"
+    ],
+    [
+      "About this site",
+      "/about/"
+    ],
+    [
+      "2 BHK flats in Charholi",
+      "/2-bhk-flats-in-charholi/"
+    ],
+    [
+      "3 BHK flats in Charholi",
+      "/3-bhk-flats-in-charholi/"
+    ],
+    [
+      "Flats in Charholi Pune",
+      "/flats-in-charholi-pune/"
+    ],
+    [
+      "Home loan EMI calculator",
+      "/home-loan-emi-calculator/"
+    ],
+    [
+      "Total flat cost calculator",
+      "/total-flat-cost-calculator/"
+    ],
+    [
+      "Flats under 1 crore in Charholi",
+      "/flats-under-1-crore-in-charholi/"
+    ]
+  ],
+  "legal": {
+    "partner_text": "This website presents Canary Greens Charholi, a residential project at Charholi (Chovisawadi), Pune, by Aakar Realties. It is a marketing website that collects enquiries for the project's sales team, who will contact you about prices, offers and site visits.",
+    "independence": "",
+    "contact_id": "enquire"
+  },
+  "tabindex_classes": [
+    "sk-res",
+    "sk-amgrid",
+    "sk-tlg"
+  ],
+  "region_classes": {
+    "mbar": "Quick contact"
+  },
+  "css_append": ".todo{color:#14472e}\n.mbar button[data-intent=\"whatsapp\"]{background:#157a3c!important;color:#fff!important}\nfooter a{display:inline-block;padding:4px 0;min-height:24px}\narticle a,.prose a{color:#14472e}",
+  "extra_footer": [
+    [
+      "Flat guides",
+      "flat-guides/"
+    ]
+  ],
+  "footer_br": true
+}

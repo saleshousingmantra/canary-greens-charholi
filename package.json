@@ -1,0 +1,11 @@
+{
+  "name": "canary-greens-charholi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canary Greens Charholi by Aakar Realties, Pune: static landing site and guides",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && npx --yes serve dist"
+  },
+  "engines": { "node": ">=18" }
+}
