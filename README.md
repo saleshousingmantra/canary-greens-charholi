@@ -17,6 +17,7 @@ PROJECT_RE="Canary Greens|Charholi" python3 scripts/audit_deep.py .
 All three must pass (0 problems). Edit page copy in `scripts/content.py` (project and buying/locality guides), `scripts/extra.py` (calculators, budget and keyword pages) and `scripts/content_more.py` (longer sections); structure is in `scripts/gen.py`. Never edit generated HTML by hand. Site settings (project name, developer, manager, WhatsApp number, Supabase) are in `js/config.js`.
 
 `scripts/make_images.py` rebuilt every image from the six renders and the unit plans cropped from the brochure (see its docstring). The render order is entrance, tower, frontage, wide towers, podium aerial, garden aerial.
+`scripts/make_gallery_small.py` then derives the 480 and 640 px gallery variants from the 1360 px files.
 
 ## Source of facts
 The sales message (name, domain, manager, number, configurations, starting prices, legacy figures) and the developer's brochure "Codename Ever Green", which is marked **"For internal sales training purposes only"**. The brochure's project name is *Codename Ever Green*; the site uses the name given by the client, Canary Greens.

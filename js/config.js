@@ -41,7 +41,10 @@ window.SITE_CONFIG = {
   /* Placeholders for later: analytics */
   GA4_ID: "TODO_GA4_ID",
   GTM_ID: "TODO_GTM_ID",
-  META_PIXEL_ID: "TODO_META_PIXEL_ID"
+  META_PIXEL_ID: "TODO_META_PIXEL_ID",
+
+  /* Seconds before the enquiry popup opens by itself. 0 = never (recommended). */
+  AUTO_POPUP_SECONDS: 0
 
 };
 

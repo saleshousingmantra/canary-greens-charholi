@@ -88,8 +88,17 @@ UPCOMING = ["Upcoming 90 m road", "Upcoming Charholi IT Park"]
 TIMES_NOTE = "Travel times are as printed in the developer's brochure. The brochure does not say which mode of travel or what time of day they assume, so check your own routes."
 
 
+def place(n, m):
+    """Name as a Google Maps search link (no coordinates are claimed); plain text when it is not a real place."""
+    if not str(m).isdigit():
+        return n
+    from urllib.parse import quote_plus
+    q = quote_plus(n.replace("&amp;", "and") + " Charholi Pune")
+    return f'<a href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{n}</a>'
+
+
 def tt_li(rows):
-    return "".join(f"<li><span>{n}</span><b>{m} min</b></li>" for n, m in rows)
+    return "".join(f"<li><span>{place(n, m)}</span><b>{m} min</b></li>" for n, m in rows)
 
 
 WHY = [("6 acres, 5 towers", "A large, low-density campus of 23 and 24 storeys."),
@@ -109,6 +118,16 @@ LEGACY = [("12+", "Years of legacy"), ("10+", "Completed projects"), ("2", "Ongo
 DELIVERED = ["Indigo", "Coral Park", "Sapphire Towers", "Avila", "Olive Homes"]
 ONGOING = ["Ivory Heights", "Topaz Towers"]
 
+FAQ_LINKS = {
+    "Who is the developer of Canary Greens?": ("Canary Greens is developed by Aakar Realties", "blog/canary-greens/canary-greens-charholi-developer/"),
+    "Which home types are available?": ("2 BHK homes of 701 and 785 sq ft carpet area", "blog/canary-greens/canary-greens-charholi-floor-plans/"),
+    "What are the prices at Canary Greens?": ("Starting prices", "blog/canary-greens/canary-greens-charholi-price-list/"),
+    "What amenities does Canary Greens offer?": ("More than 30 amenities", "blog/canary-greens/canary-greens-charholi-amenities/"),
+    "How far are schools and hospitals?": ("The brochure lists", "blog/canary-greens/canary-greens-charholi-location-connectivity/"),
+    "What is the MahaRERA number of Canary Greens?": ("The registration number", "blog/canary-greens/canary-greens-charholi-rera-details/"),
+    "What is the possession date?": ("The possession date", "canary-greens-charholi-possession-date/"),
+    "How can I book a site visit?": ("will arrange your visit", "canary-greens-charholi-site-visit-guide/"),
+}
 FAQ = [
     ("How big is Canary Greens Charholi?", "Canary Greens is spread across 6 acres with 5 towers of 23 and 24 storeys and 30+ lifestyle amenities, by Aakar Realties."),
     ("Where is Canary Greens located?", "The project is at Charholi (also written Charoli), Chovisawadi, Pune. The exact site address and map pin are being added to this website; ask the relationship manager for the pin."),
@@ -137,7 +156,7 @@ def UL(items):
 
 
 def TT(rows, cap, head=("Place", "Travel time")):
-    return T([[n, f"{m} min"] for n, m in rows], list(head), cap)
+    return T([[place(n, m), f"{m} min"] for n, m in rows], list(head), cap)
 
 
 def _ind(n):
@@ -282,7 +301,7 @@ G("canary-greens", P1 + "2-bhk-floor-plan-areas", "Canary Greens Charholi 2 BHK 
 <p>See the <a href="../canary-greens-charholi-floor-plans/">floor plans overview</a> and <a href="../canary-greens-charholi-3-bhk-floor-plans-areas/">3 BHK layouts</a> for comparison. {PLAN_NOTE}</p>""",
   [P1 + "floor-plans", P1 + "price-list"], img="tower")
 
-G("canary-greens", P1 + "3-bhk-floor-plans-areas", "Canary Greens Charholi 3 BHK Floor Plans & Areas", "Canary Greens Charholi 3 BHK floor plans: 916 and 1,023 sq ft",
+G("canary-greens", P1 + "3-bhk-floor-plans-areas", "Canary Greens Charholi 3 BHK 916 & 1,023 sq ft Plans", "Canary Greens Charholi 3 BHK floor plans: 916 and 1,023 sq ft",
   "Room-by-room sizes of both 3 BHK layouts, including the walk-in wardrobe plan.",
   "Canary Greens Charholi 3 BHK floor plans: 916 and 1,023 sq ft carpet area with room sizes, walk-in wardrobe, balconies and starting prices.",
   "3 BHK plans", "Canary Greens Charholi 3 BHK floor plans", "Room sizes of the 916 and 1,023 sq ft homes.",

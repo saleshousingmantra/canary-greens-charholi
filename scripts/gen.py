@@ -97,8 +97,7 @@ def footer(pf):
 def scripts(pf, blog=False):
     last = "blog.js" if blog else "app.js"
     more = "" if blog else f'\n<script defer src="{pf}js/extras.js"></script>'
-    return f"""<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script defer src="{pf}js/config.js"></script>
+    return f"""<script defer src="{pf}js/config.js"></script>
 <script defer src="{pf}js/form.js"></script>
 <script defer src="{pf}js/dropdown.js"></script>
 <script defer src="{pf}js/{last}"></script>{more}"""
@@ -179,7 +178,7 @@ def home():
     pf = ""
     title, desc = HOME_TITLE, HOME_DESC
     GAL = [("entrance", IMG_ENT, 1360, 765), ("tower", IMG_TOWER, 1360, 1020), ("frontage", IMG_FRONT, 1360, 757), ("wide", IMG_WIDE, 1360, 765), ("podium", IMG_PODIUM, 1360, 765), ("garden", IMG_GARDEN, 1360, 765)]
-    gallery = "".join(f'<button class="sk-gb" type="button" data-zoom="images/gal-{k}-{N}-1360.webp" data-alt="{ea(a)}"><img src="images/gal-{k}-{N}-960.webp" width="960" height="{round(960 * h_ / w_)}" loading="lazy" decoding="async" alt="{ea(a)}"></button>' for k, a, w_, h_ in GAL)
+    gallery = "".join(f'<button class="sk-gb" type="button" data-zoom="images/gal-{k}-{N}-1360.webp" data-alt="{ea(a)}"><img src="images/gal-{k}-{N}-960.webp" srcset="images/gal-{k}-{N}-480.webp 480w, images/gal-{k}-{N}-640.webp 640w, images/gal-{k}-{N}-960.webp 960w" sizes="(min-width:961px) 33vw, 92vw" width="960" height="{round(960 * h_ / w_)}" loading="lazy" decoding="async" alt="{ea(a)}"></button>' for k, a, w_, h_ in GAL)
     ld = {"@context": "https://schema.org", "@graph": [
         org_ld(),
         {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": PROJECT, "publisher": {"@id": D + "/#org"}, "inLanguage": "en-IN"},
@@ -190,6 +189,10 @@ def home():
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in AMEN_ALL], "inLanguage": "en-IN",
          "containedInPlace": {"@type": "Place", "name": "Charholi, Pune", "hasMap": MAP_LINK}},
         *[{"@type": "Apartment", "name": f"{PROJECT} {r['name']} {r['carpet']} sq ft", "floorSize": {"@type": "QuantitativeValue", "description": f"{r['carpet']} sq ft carpet"}, "containedInPlace": {"@id": D + "/#complex"}} for r in RESIDENCES],
+        *[{"@type": "Product", "name": f"{PROJECT} {r['name']} {r['carpet']} sq ft carpet", "brand": {"@type": "Brand", "name": DEV}, "image": D + "/images/og-image.jpg", "url": D + "/",
+           "description": f"{r['name']} home of {r['carpet']} sq ft carpet area at {PROJECT}. Price shown is the developer's starting price; inclusions to be confirmed.",
+           "offers": {"@type": "AggregateOffer", "lowPrice": str(pr), "priceCurrency": "INR", "offerCount": 1, "availability": "https://schema.org/InStock", "url": D + "/"}}
+          for r, (_t, _c, pr) in zip(RESIDENCES, RES)],
         faq_ld(),
         {"@type": "WebPage", "@id": D + "/#webpage", "url": D + "/", "name": title, "description": desc, "inLanguage": "en-IN", "isPartOf": {"@id": D + "/#website"}, "about": {"@id": D + "/#complex"},
          "primaryImageOfPage": {"@id": D + "/#primaryimage"}, "breadcrumb": {"@id": D + "/#breadcrumb"}},
@@ -222,7 +225,14 @@ def home():
     def tl(h, rows, cls):
         return f'<div class="sk-tl {cls}"><h3>{h}</h3><ul>{tt_li(rows)}</ul></div>'
     loc = tl("Schools &amp; university", SCHOOLS, "a") + tl("Hospitals", HOSPITALS, "b") + tl("Malls &amp; essentials", MALLS, "c") + tl("Hotels &amp; restaurants", HOTELS, "a") + tl("Highways, hubs &amp; airport", CONN, "b") + f'<div class="sk-tl c"><h3>Upcoming</h3><ul>' + "".join(f"<li><span>{u}</span><b>Planned</b></li>" for u in UPCOMING) + "</ul></div>"
-    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+    def faq_html(q, a):
+        t = e(a)
+        if q in FAQ_LINKS:
+            ph, href = FAQ_LINKS[q]
+            assert e(ph) in t, (q, ph)
+            t = t.replace(e(ph), f'<a href="{href}">{e(ph)}</a>', 1)
+        return f"<details><summary>{e(q)}</summary><p>{t}</p></details>"
+    faqs = "".join(faq_html(q, a) for q, a in FAQ)
     SL = [(1, 1400, IMG_ENT, "Entrance pergola"), (2, 1400, IMG_WIDE, "Five towers on a landscaped podium"), (3, 1400, IMG_PODIUM, "Podium play areas and courts")]
     slides = "".join(f'<figure class="sk-slide{" is-on" if n == 1 else ""}"><img src="images/hero-slide-{n}-{N}-{w}.webp" srcset="images/hero-slide-{n}-{N}-800.webp 800w, images/hero-slide-{n}-{N}-{w}.webp {w}w" sizes="100vw" width="{w}" height="{round(w*3/7)}" {"fetchpriority=\'high\' decoding=\'async\'" if n == 1 else "loading=\'lazy\' decoding=\'async\'"} alt="{ea(alt)}"><figcaption>{cap}</figcaption></figure>' for n, w, alt, cap in SL)
     dots = "".join(f'<button type="button" aria-label="Show photo {n}"{" aria-current=\'true\'" if n == 1 else ""}></button>' for n, _, _, _ in SL)
@@ -423,6 +433,8 @@ def guide_page(g, depth):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "headline": h1, "description": desc, "datePublished": g.get("pub", PUB), "dateModified": g.get("pub", PUB), "inLanguage": "en-IN", "mainEntityOfPage": D + url,
          "author": {"@id": D + "/#org"}, "publisher": {"@id": D + "/#org"}, "image": D + "/images/blog/" + g["slug"] + "-og.jpg"},
+        *([{"@type": "WebApplication", "@id": D + url + "#app", "name": h1, "url": D + url, "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-IN", "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}] if g["slug"] in ("home-loan-emi-calculator", "total-flat-cost-calculator") else []),
         {"@type": "WebPage", "@id": D + url + "#webpage", "url": D + url, "name": title, "description": desc, "inLanguage": "en-IN", "isPartOf": {"@id": D + "/#website"}},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": D + "/"}, {"@type": "ListItem", "position": 2, "name": h1, "item": D + url}]}]}
     hero_img = g.get("img", "bn-wide-" + N)
@@ -450,6 +462,7 @@ def guide_page(g, depth):
 <article class="post-body">
 {take}
 {g["body"]}
+<p class="note"><b>How this guide was compiled:</b> facts about {SHORT} come from the developer's brochure and sales material shared with the sales team; general advice is not specific to this project. Travel times are the brochure's own and the mode of travel is not stated. Anything not confirmed is marked "to be updated". Spotted an error? Tell us through the enquiry form.</p>
 <div class="helpful"><b>Was this guide helpful?</b><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">Not really</button><span class="thanks">Thanks for your feedback.</span></div>
 {relblock}
 </article>

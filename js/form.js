@@ -1,7 +1,7 @@
 /**
  * ==========================================================
  * FORM.JS
- * Canary Greens — Charholi, Pune
+ * Reusable enquiry-form logic (Supabase). Edit config.js, not this file.
  *
  * Handles:
  *  - Supabase connection (credentials come from config.js)
@@ -16,7 +16,7 @@
  *   1. Supabase JS SDK (CDN)
  *   2. config.js
  *   3. form.js   <-- this file
- *   4. index.js
+ *   4. app.js
  * ==========================================================
  */
 
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const SUPABASE_URL = CONFIG.SUPABASE_URL;
     const SUPABASE_ANON_KEY = CONFIG.SUPABASE_ANON_KEY;
     const SUPABASE_TABLE = CONFIG.SUPABASE_TABLE || "enquiries";
-    const DEFAULT_PROJECT_NAME = CONFIG.PROJECT_NAME || "Canary Greens Charholi";
+    const DEFAULT_PROJECT_NAME = CONFIG.PROJECT_NAME || "Website enquiry";
 
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
         console.error("Missing Supabase config. Make sure config.js is loaded before form.js.");
@@ -41,22 +41,51 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =====================================================
-       CHECK SUPABASE LIBRARY
+       SUPABASE CLIENT (loaded on demand)
+       The 100+ KB library is not loaded with the page. It is fetched the first
+       time someone touches a form (or after the page has been idle), so it
+       never competes with the first paint.
     ===================================================== */
 
-    if (!window.supabase) {
-        console.error("Supabase JS library is not loaded.");
-        return;
+    const SUPABASE_LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    let supabaseClient = null;
+    let clientPromise = null;
+
+    function getClient() {
+        if (supabaseClient) return Promise.resolve(supabaseClient);
+        if (!clientPromise) {
+            clientPromise = new Promise(function (resolve, reject) {
+                function make() {
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    resolve(supabaseClient);
+                }
+                if (window.supabase) { make(); return; }
+                const tag = document.createElement("script");
+                tag.src = SUPABASE_LIB;
+                tag.onload = make;
+                tag.onerror = function () {
+                    clientPromise = null;
+                    reject(new Error("Could not reach the form service. Please check your connection and try again."));
+                };
+                document.head.appendChild(tag);
+            });
+        }
+        return clientPromise;
     }
 
-    /* =====================================================
-       CREATE SUPABASE CLIENT
-    ===================================================== */
+    /* Warm it up on the first touch of any form, or when the browser is idle after load. */
+    ["focusin", "pointerdown", "touchstart"].forEach(function (evt) {
+        document.addEventListener(evt, function warm(e) {
+            if (e.target && e.target.closest && e.target.closest("form, [data-open-modal]")) {
+                document.removeEventListener(evt, warm, true);
+                getClient().catch(function () {});
+            }
+        }, true);
+    });
+    window.addEventListener("load", function () {
+        (window.requestIdleCallback || function (f) { setTimeout(f, 4000); })(function () { getClient().catch(function () {}); });
+    });
 
-    const supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-    );
 
     console.log("Supabase form system initialized.");
 
@@ -159,31 +188,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* Check a field when the person leaves it, so the message
        appears right under it instead of only after pressing submit. */
-    /* Only after the person has typed or chosen something in that field
-       (data-touched). Tabbing or tapping past an empty field, or the popup
-       moving focus into the name field when it opens, must not show an error. */
     document.querySelectorAll('form input, form select').forEach(function (field) {
         if (!VALIDATORS[field.name]) return;
-        var mark = function () { field.dataset.touched = "1"; };
-        field.addEventListener("input", mark);
-        field.addEventListener("change", mark);
+        /* Only validate on blur once the person has typed in the field (an untouched, auto-focused field stays quiet). */
+        field.addEventListener("input", function () { field.dataset.touched = "1"; });
         field.addEventListener("blur", function () {
-            if (field.dataset.touched === "1") validateField(field);
+            if (field.dataset.touched) validateField(field);
         });
-    });
-
-    /* Start every form clean: no leftover errors or touched flags. Runs when
-       the popup opens and after a form is reset. */
-    function resetFormUi(form) {
-        form.querySelectorAll('input, select').forEach(function (field) {
-            delete field.dataset.touched;
-            clearFieldError(field);
-        });
-        setFormError(form, "");
-    }
-    document.querySelectorAll("form").forEach(function (form) {
-        form.addEventListener("formreset-ui", function () { resetFormUi(form); });
-        form.addEventListener("reset", function () { setTimeout(function () { resetFormUi(form); }, 0); });
     });
 
     /* Form-level message (e.g. server error) shown under the button. */
@@ -322,7 +333,8 @@ document.addEventListener("DOMContentLoaded", function () {
             try {
                 console.log("Submitting enquiry to Supabase...");
 
-                const { error } = await supabaseClient
+                const client = await getClient();
+                const { error } = await client
                     .from(SUPABASE_TABLE)
                     .insert({
                         name: name,
@@ -381,7 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 updateSubmitState(form);
 
                 setTimeout(function () {
-                    window.location.href = form.getAttribute("data-thanks") || "thank-you/";
+                    window.location.href = "thank-you/";
                 }, 1500);
 
             } catch (error) {

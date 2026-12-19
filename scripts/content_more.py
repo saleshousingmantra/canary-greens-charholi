@@ -91,3 +91,29 @@ _M = {
 for _g in GUIDES + KW_PAGES:
     if _g["slug"] in _M:
         _g["body"] += _M[_g["slug"]]
+
+_M2 = {
+"canary-greens-charholi-developer": """<h2 id="after-sale">After the sale</h2>
+<p>A developer's responsibilities do not end at handover. Ask who maintains the common areas until the society is formed, how the maintenance deposit is handled and when the building is transferred to the residents. Ask whether a defect liability period applies and how a complaint is logged. Get the answers in writing and compare them with the agreement before you sign.</p>
+<h2 id="meet">Meet the team and visit a finished project</h2>
+<p>The brochure names completed projects. If you can, visit one of them on a weekday evening and talk to residents about construction quality, handover timing and how the maintenance team responds. A short conversation with people who already live there tells you more than any brochure. Take notes and compare them with what the sales team has promised for Canary Greens.</p>""",
+"canary-greens-charholi-amenities": """<h2 id="timeline">When will the amenities open?</h2>
+<p>The brochure lists the amenities but this website does not state when each one will open. In large projects the podium and clubhouse features often open before the outer landscaped areas, so ask which amenities are ready at possession and which follow. Ask for it in writing and check whether the agreement for sale mentions the amenities.</p>
+<h2 id="running">Who runs them, and what it costs</h2>
+<p>Amenities are paid for through maintenance charges. Ask what the monthly maintenance is likely to be per square foot, whether some facilities carry a separate usage fee, and how the society will manage bookings for shared spaces. A long amenity list is only as good as its upkeep, so look at the maintenance plan as well as the list.</p>""",
+"canary-greens-charholi-rera-details": """<h2 id="documents">Documents to ask for alongside the number</h2>
+<p>Once the registration number is shared, ask for the registration certificate, the approved layout and the declared completion date for the tower you are interested in. Match the promoter name, the project name and the area on the certificate with the cost sheet. If anything differs, ask for an explanation in writing before you pay any amount.</p>
+<h2 id="site-status">Where this website stands</h2>
+<p>The registration number has not been supplied for this website yet, so it is shown as to be updated and nothing is guessed. When the number is confirmed it will be added to the site, and you should still verify it yourself on the official MahaRERA website. Treat any claim of a registration that you cannot verify there with caution.</p>""",
+"canary-greens-charholi-possession-date": """<h2 id="whatwesay">What this website says</h2>
+<p>The possession date has not been confirmed for this website and is shown as to be updated. No date is estimated here. Ask the sales team for the date declared for your tower, and check it against the registration details and the agreement for sale, since those are the documents that bind the developer.</p>
+<h2 id="rent">Planning your rent and loan</h2>
+<p>Until the date is confirmed in writing, avoid commitments that depend on it, such as ending a lease or booking movers. If you are paying rent, ask your landlord for a flexible notice period. If you have a home loan, ask the bank how interest is charged during construction so that you know what you will pay before possession.</p>""",
+"canary-greens-charholi-site-visit-guide": """<h2 id="timing">Choosing the day and time</h2>
+<p>Try to visit in daylight so that you can judge light and views, and consider a second visit at another time of day. Ask the relationship manager what can be seen on site at your visit, since a sales office may show a sample flat or only plans and a model. Allow a couple of hours so that you do not rush your questions.</p>
+<h2 id="notes">Make notes you can compare</h2>
+<p>After each visit, write down the price you were quoted, what it includes, the unit and floor you looked at and any promise made on the spot. If you visit more than one project, use the same list of questions so that the notes can be compared side by side. Ask for the cost sheet and plan to be sent to you in writing.</p>""",
+}
+for _g in GUIDES + KW_PAGES:
+    if _g["slug"] in _M2:
+        _g["body"] += _M2[_g["slug"]]
