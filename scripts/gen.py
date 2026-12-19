@@ -77,7 +77,7 @@ def footer(pf):
 <div class="wrap">
 <div class="cols">
 <div>
-<div class="flogo"><img src="{pf}images/logo/canary-greens-logo-white-sm.webp" width="321" height="43" loading="lazy" alt="{PROJECT} logo"></div>
+<div class="flogo"><img src="{pf}images/logo/canary-greens-logo-sm.webp" width="321" height="43" loading="lazy" alt="{PROJECT} logo"></div>
 <p>Developed by {DEV}<br>{ADDR_SHORT}<br><a href="tel:+{PHONE}">Call us</a> · canarygreenscharholi.com</p>
 </div>
 <div>

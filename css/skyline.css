@@ -308,6 +308,14 @@ td.p{color:#14472e}
 .sk-prices b{font-size:clamp(16px,1.9vw,26px);white-space:nowrap}
 .sk-prices div{padding:14px 6px}
 @media(max-width:700px){.sk-prices{gap:8px}.sk-prices b{font-size:15.5px}.sk-prices span{font-size:10.5px;letter-spacing:.04em}}
+/* footer: left / middle / right */
+footer,footer .wrap{text-align:left}
+footer .cols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer .cols>div:nth-child(2){text-align:center}
+footer .cols>div:nth-child(3){text-align:right}
+.flogo{justify-content:flex-start}
+footer .disc{text-align:left}
+@media(max-width:960px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .cols>div:first-child{grid-column:1/-1}footer .cols>div:nth-child(2){text-align:left}footer .cols>div:nth-child(3){text-align:right}}
 /*retrofit-a11y*/
 .todo{color:#14472e}
 .mbar button[data-intent="whatsapp"]{background:#157a3c!important;color:#fff!important}
