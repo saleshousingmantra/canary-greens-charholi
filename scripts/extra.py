@@ -144,6 +144,35 @@ G("", "3-bhk-flats-in-charholi", "3 BHK Flats in Charholi Pune: Canary Greens", 
 HOME_GUIDES[:] = [g for g in GUIDES if g["slug"] in ("2-bhk-vs-3-bhk-in-charholi", "how-to-read-a-cost-sheet", "charholi-locality-overview")]
 
 
+import json as _json, os as _os, datetime as _dt
+_SCHED_FILE = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "guides_schedule.json")
+
+
 def apply_schedule():
-    """All Canary Greens guides are published on launch day; no scheduled release."""
-    return
+    """Drop guides whose release date is in the future. BLOG_DATE=YYYY-MM-DD overrides today (UTC)."""
+    import re as _re, shutil, glob
+    try:
+        sched = {k: v for k, v in _json.load(open(_SCHED_FILE, encoding="utf8")).items() if not k.startswith("_")}
+    except Exception:
+        sched = {}
+    today = _os.environ.get("BLOG_DATE") or _dt.datetime.utcnow().strftime("%Y-%m-%d")
+    for lst in (GUIDES, KW_PAGES):
+        for g in list(lst):
+            d = sched.get(g["slug"])
+            if d:
+                if d > today:
+                    lst.remove(g)
+                else:
+                    g["pub"] = d
+    held = [k for k, v in sched.items() if v > today]
+    if held:   # unlink references to guides that are not live yet (text stays, link goes)
+        pat = _re.compile(r'<a href="[^"]*/(?:' + "|".join(_re.escape(k) for k in held) + r')/">(.*?)</a>', _re.S)
+        for lst in (GUIDES, KW_PAGES):
+            for g in lst:
+                g["body"] = pat.sub(r"\1", g["body"])
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    for slug, d in sched.items():
+        if d > today:   # a preview build may have left a page for a guide that is not released yet
+            for path in glob.glob(_os.path.join(root, "blog", "*", slug)) + glob.glob(_os.path.join(root, slug)):
+                shutil.rmtree(path, ignore_errors=True)
+    print("schedule: today", today, "| held back:", sorted(held))
