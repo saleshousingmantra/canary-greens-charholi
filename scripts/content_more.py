@@ -104,7 +104,7 @@ _M2 = {
 "canary-greens-charholi-rera-details": """<h2 id="documents">Documents to ask for alongside the number</h2>
 <p>Once the registration number is shared, ask for the registration certificate, the approved layout and the declared completion date for the tower you are interested in. Match the promoter name, the project name and the area on the certificate with the cost sheet. If anything differs, ask for an explanation in writing before you pay any amount.</p>
 <h2 id="site-status">Where this website stands</h2>
-<p>The registration number has not been supplied for this website yet, so it is shown as to be updated and nothing is guessed. When the number is confirmed it will be added to the site, and you should still verify it yourself on the official MahaRERA website. Treat any claim of a registration that you cannot verify there with caution.</p>""",
+<p>The registration number shown on this website, PM1261012603020, was provided to us and has not been checked by us on the MahaRERA portal. Verify it yourself on the official MahaRERA website, and confirm which towers it covers. Treat any claim of a registration that you cannot verify there with caution.</p>""",
 "canary-greens-charholi-possession-date": """<h2 id="whatwesay">What this website says</h2>
 <p>The possession date has not been confirmed for this website and is shown as to be updated. No date is estimated here. Ask the sales team for the date declared for your tower, and check it against the registration details and the agreement for sale, since those are the documents that bind the developer.</p>
 <h2 id="rent">Planning your rent and loan</h2>

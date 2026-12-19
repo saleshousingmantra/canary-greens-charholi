@@ -108,7 +108,7 @@ G("", "flats-in-charholi-pune", "Flats in Charholi Pune: 2 & 3 BHK Canary Greens
 <h2 id="area">The area</h2>
 <p>The brochure lists schools such as Radcliffe International School at 2 minutes, hospitals such as KK Care at 9 minutes, and employment hubs including Bhosari MIDC at 32 minutes. Read the <a href="../blog/locality/charholi-locality-overview/">Charholi locality overview</a> and the <a href="../blog/canary-greens/canary-greens-charholi-overview/">project overview</a>.</p>
 <h2 id="verify">Verify before you book</h2>
-<p>Ask for the MahaRERA number and the possession date, neither of which we have yet published, and use the <a href="../blog/buying-guides/what-to-check-before-booking-a-flat/">pre-booking checklist</a>.</p>""",
+<p>Verify the MahaRERA number on the official website, ask for the possession date (not yet published), and use the <a href="../blog/buying-guides/what-to-check-before-booking-a-flat/">pre-booking checklist</a>.</p>""",
   [P1 + "overview", "2-bhk-flats-in-charholi"], img="wide")
 G("", "2-bhk-flats-in-charholi", "2 BHK Flats in Charholi Pune: Canary Greens", "2 BHK flats in Charholi, Pune: Canary Greens 701 and 785 sq ft",
   "Two 2 BHK layouts at Canary Greens, with room sizes, starting prices and EMI examples.",

@@ -26,7 +26,7 @@ The sales message (name, domain, manager, number, configurations, starting price
 
 | Item | Where it shows | What is needed |
 |---|---|---|
-| MahaRERA registration number | Footer "to be updated", FAQ, RERA guide | Number from the client; then add to the footer in `gen.py`, the FAQ and RERA page in `content.py`, and the JSON-LD identifier |
+| MahaRERA registration number | Added 2026-12-19: PM1261012603020, supplied by the client (not checked by us on the MahaRERA portal) | Verify on the portal and confirm which towers it covers; the number lives in `RERA_NO` in `content.py` |
 | What the starred prices include | `*` notes on home, price list, cost-sheet guide | Confirm whether the starting prices are all-inclusive, then remove the "inclusions to be confirmed" wording |
 | Possession date | Possession guide, FAQ | Date as per RERA |
 | Site address and map pin | Location section ("to be updated") | Exact address and pin; then add `geo.position`/ICBM to `retrofit.json` and set `MAP_LINK`/`MAP_EMBED` in `content.py` |

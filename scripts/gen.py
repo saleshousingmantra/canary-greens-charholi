@@ -2,7 +2,7 @@
 """gen.py: writes the Canary Greens Charholi pages that retrofit.py later completes.
 Usage: python3 scripts/gen.py   (run from the repo root)  then   python3 scripts/retrofit.py .
 Everything stated on the pages comes from the sales message and the developer's brochure.
-Unknowns (RERA number, possession date, site address, coordinates, what the starred prices include) are shown as "to be updated / on request", never invented."""
+Unknowns (possession date, site address, coordinates, what the starred prices include) are shown as "to be updated / on request", never invented."""
 import os, re, json, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *   # noqa
@@ -86,10 +86,10 @@ def footer(pf):
 </div>
 <div>
 <h3 class="fh">Compliance</h3>
-<p>MahaRERA No. <span class="todo">to be updated</span><br><a href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener">Verify on MahaRERA</a><br>© <span id="year">2026</span> {PROJECT}</p>
+<p>MahaRERA No. <b>{RERA_NO}</b><br><a href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener">Verify on MahaRERA</a><br>© <span id="year">2026</span> {PROJECT}</p>
 </div>
 </div>
-<p class="disc">Disclaimer: Images are artistic impressions and for illustration only. Prices, areas and specifications are indicative and subject to change without notice. The MahaRERA registration number will be displayed here once supplied; please verify it on the MahaRERA website before booking. Starred prices are the developer's starting prices and their inclusions are to be confirmed.</p>
+<p class="disc">Disclaimer: Images are artistic impressions and for illustration only. Prices, areas and specifications are indicative and subject to change without notice. The MahaRERA registration number shown is as provided to us; please verify it, and the towers it covers, on the MahaRERA website before booking. Starred prices are the developer's starting prices and their inclusions are to be confirmed.</p>
 </div>
 </footer>"""
 
@@ -185,7 +185,7 @@ def home():
         {"@type": "ApartmentComplex", "@id": D + "/#complex", "name": f"{PROJECT} by {DEV}", "url": D + "/",
          "image": [{"@id": D + "/#primaryimage"}], "description": "2 BHK and 3 BHK residences on 6 acres with 5 towers at Charholi (Chovisawadi), Pune.",
          "address": {"@type": "PostalAddress", "addressLocality": "Charholi, Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
-         "numberOfBuildings": 5,
+         "numberOfBuildings": 5, "identifier": {"@type": "PropertyValue", "propertyID": "MahaRERA registration number", "value": RERA_NO},
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in AMEN_ALL], "inLanguage": "en-IN",
          "containedInPlace": {"@type": "Place", "name": "Charholi, Pune", "hasMap": MAP_LINK}},
         *[{"@type": "Apartment", "name": f"{PROJECT} {r['name']} {r['carpet']} sq ft", "floorSize": {"@type": "QuantitativeValue", "description": f"{r['carpet']} sq ft carpet"}, "containedInPlace": {"@id": D + "/#complex"}} for r in RESIDENCES],
@@ -368,6 +368,7 @@ def home():
 <h2 class="rv">{DEV}: 12+ years of legacy</h2>
 <p>{PROJECT} is developed by {DEV}, with projects across Chovisawadi, PCMC and PMC. The developer cites 12+ years of legacy, 10+ completed projects, 2 ongoing projects and 2,500+ happy families.</p>
 <p>Delivered projects named in the brochure: {deliv}. Ongoing: {ongo}.</p>
+<p>MahaRERA No. <b>{RERA_NO}</b> (as provided to us; <a href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener">verify on MahaRERA</a>).</p>
 <p>Sales enquiries are handled by {RM}, relationship manager for the project.</p>
 <button class="btn btn-line" type="button" data-open-modal>Speak to {RM.split()[0]}</button>
 </div>

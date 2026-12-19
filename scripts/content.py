@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Facts and page copy for Canary Greens Charholi. Every figure comes from the sales message and the developer's brochure (marked internal).
-Not supplied (and therefore never stated): MahaRERA number, possession date, site address, coordinates, saleable areas, what the starred prices include."""
+Not supplied (and therefore never stated): possession date, site address, coordinates, saleable areas, what the starred prices include."""
 
 import os
 DOMAIN = "https://canarygreenscharholi.com"
@@ -118,13 +118,15 @@ LEGACY = [("12+", "Years of legacy"), ("10+", "Completed projects"), ("2", "Ongo
 DELIVERED = ["Indigo", "Coral Park", "Sapphire Towers", "Avila", "Olive Homes"]
 ONGOING = ["Ivory Heights", "Topaz Towers"]
 
+RERA_NO = "PM1261012603020"   # supplied by the client on 2026-12-19; not checked by us on the MahaRERA portal
+
 FAQ_LINKS = {
     "Who is the developer of Canary Greens?": ("Canary Greens is developed by Aakar Realties", "blog/canary-greens/canary-greens-charholi-developer/"),
     "Which home types are available?": ("2 BHK homes of 701 and 785 sq ft carpet area", "blog/canary-greens/canary-greens-charholi-floor-plans/"),
     "What are the prices at Canary Greens?": ("Starting prices", "blog/canary-greens/canary-greens-charholi-price-list/"),
     "What amenities does Canary Greens offer?": ("More than 30 amenities", "blog/canary-greens/canary-greens-charholi-amenities/"),
     "How far are schools and hospitals?": ("The brochure lists", "blog/canary-greens/canary-greens-charholi-location-connectivity/"),
-    "What is the MahaRERA number of Canary Greens?": ("The registration number", "blog/canary-greens/canary-greens-charholi-rera-details/"),
+    "What is the MahaRERA number of Canary Greens?": ("MahaRERA registration number", "blog/canary-greens/canary-greens-charholi-rera-details/"),
     "What is the possession date?": ("The possession date", "canary-greens-charholi-possession-date/"),
     "How can I book a site visit?": ("will arrange your visit", "canary-greens-charholi-site-visit-guide/"),
 }
@@ -137,7 +139,7 @@ FAQ = [
     ("What amenities does Canary Greens offer?", "More than 30 amenities, including a swimming pool, splash pool and pool slide, indoor and outdoor gym, turf, skywalk, cycling and jogging tracks, temple, multipurpose hall, guest rooms, spa, media and podcast rooms, kids' play zones and a pet park."),
     ("What is special about the home layouts?", "The developer highlights passage-free, Vastu-compliant layouts, a dedicated storage or mandir space in 2 and 3 BHK homes, a walk-in wardrobe in 3 BHK homes, double balconies in 2 and 3 BHK homes and good ventilation."),
     ("How far are schools and hospitals?", "The brochure lists Radcliffe International School at 2 minutes and KK Care Hospital at 9 minutes, along with other schools, hospitals, malls and hotels. These are the developer's travel times; check your own routes."),
-    ("What is the MahaRERA number of Canary Greens?", "The registration number is being added to this website. Ask the relationship manager for it, and verify it on the MahaRERA website before you pay any token amount."),
+    ("What is the MahaRERA number of Canary Greens?", f"The MahaRERA registration number shown for Canary Greens is {RERA_NO}, as provided to us. Verify it, and which towers it covers, on the MahaRERA website before you pay any token amount."),
     ("What is the possession date?", "The possession date has not been published on this website. Ask the relationship manager, and compare the answer with the date on the MahaRERA project page."),
     ("How can I book a site visit?", f"Call or WhatsApp us, or fill in the enquiry form, and {RM} will arrange your visit."),
 ]
@@ -210,7 +212,7 @@ G("canary-greens", P1 + "overview", "Canary Greens Charholi Overview & Amenities
 <h2 id="location">Location</h2>
 <p>The brochure lists travel times to schools, hospitals, malls, restaurants and employment hubs, and mentions an upcoming 90 m road and an upcoming Charholi IT park. See the <a href="../canary-greens-charholi-location-connectivity/">location and connectivity guide</a>.</p>
 <h2 id="next">What to do next</h2>
-<p>Ask for the total price of the home you prefer, and ask for the MahaRERA number so you can verify the project yourself. The <a href="../canary-greens-charholi-price-list/">price list page</a> explains what we can and cannot publish, and the <a href="../canary-greens-charholi-rera-details/">RERA details page</a> shows how to check registration.</p>
+<p>Ask for the total price of the home you prefer, and verify the MahaRERA number shown on this website yourself. The <a href="../canary-greens-charholi-price-list/">price list page</a> explains what we can and cannot publish, and the <a href="../canary-greens-charholi-rera-details/">RERA details page</a> shows how to check registration.</p>
 <p class="note">{PF}</p>""",
   [P1 + "price-list", P1 + "floor-plans"], img="wide")
 
@@ -249,15 +251,15 @@ G("canary-greens", P1 + "floor-plans", "Canary Greens Charholi Floor Plans & Are
   [P1 + "2-bhk-floor-plan-areas", P1 + "3-bhk-floor-plans-areas"], img="tower")
 
 G("canary-greens", P1 + "rera-details", "Canary Greens Charholi RERA Details & Developer", "Canary Greens Charholi RERA details and developer information",
-  "How to confirm the MahaRERA registration of Canary Greens before you pay any token amount.",
-  "Canary Greens Charholi RERA details: developer Aakar Realties and how to verify the MahaRERA registration before you pay any token amount.",
+  "The MahaRERA number shown for Canary Greens and how to verify it on the official website before you pay any token amount.",
+  "Canary Greens Charholi RERA details: MahaRERA number PM1261012603020, developer Aakar Realties and how to verify it before you pay.",
   "RERA details", "Canary Greens Charholi RERA details", "Developer and how to verify registration.",
-  ["The MahaRERA number of Canary Greens is being added to this website.", "Ask the relationship manager for it and verify it on the MahaRERA website before paying any token.", "Developer: Aakar Realties."],
+  [f"The MahaRERA number shown for Canary Greens is {RERA_NO}, as provided to us.", "Verify it on the MahaRERA website and confirm which towers it covers before paying any token.", "Developer: Aakar Realties."],
   f"""<p>A registered project can be checked in a few minutes on the official MahaRERA website. This page lists what we know about Canary Greens Charholi and how to run that check.</p>
 <h2 id="status">Registration status on this website</h2>
-<p>The MahaRERA registration number of Canary Greens is not yet shown on this website, and we do not state one we have not seen. Ask {RM} for the number of the phase and tower you are buying in. Towers or phases of a large project can be registered separately.</p>
+<p>The MahaRERA registration number shown for Canary Greens is <b>{RERA_NO}</b>. It was provided to us, and we have not checked it on the MahaRERA portal ourselves, so please verify it there. We do not know which towers or phases it covers, so ask {RM} for the number of the phase and tower you are buying in. Towers or phases of a large project can be registered separately.</p>
 <h2 id="verify">How to verify</h2>
-{UL(["Ask the relationship manager for the registration number.", "Open the MahaRERA website and choose the project search.", "Search by the number or by the project name and developer, Aakar Realties.", "Check the promoter name, the project address, the declared completion date and the sanctioned plans."])}
+{UL(["Note the registration number shown above and ask the relationship manager which towers it covers.", "Open the MahaRERA website and choose the project search.", "Search by the number or by the project name and developer, Aakar Realties.", "Check the promoter name, the project address, the declared completion date and the sanctioned plans."])}
 <h2 id="dev">The developer</h2>
 <p>Canary Greens is developed by Aakar Realties, which cites 12+ years of legacy, 10+ completed projects, 2 ongoing projects and 2,500+ happy families across Chovisawadi, PCMC and PMC. Read more in the <a href="../canary-greens-charholi-developer/">developer guide</a>.</p>
 <h2 id="why">Why registration matters</h2>
@@ -457,7 +459,7 @@ G("buying-guides", "what-to-check-before-booking-a-flat", "What to Check Before 
 <h2 id="agreement">The agreement</h2>
 <p>Ask for the draft agreement for sale before you pay the token and have a lawyer read it. Check what happens if possession is delayed, how defects are handled after handover and what maintenance you will pay.</p>
 <h2 id="canary">At Canary Greens</h2>
-<p>Items we have not published yet and you should ask {RM} for: the <a href="../../canary-greens/canary-greens-charholi-rera-details/">MahaRERA number</a>, the <a href="../../../canary-greens-charholi-possession-date/">possession date</a>, the exact site address and what the star on each starting price includes. Use the <a href="../../../canary-greens-charholi-site-visit-guide/">site visit guide</a> to prepare your questions.</p>""",
+<p>Items we have not published yet and you should ask {RM} for: the towers covered by the <a href="../../canary-greens/canary-greens-charholi-rera-details/">MahaRERA number</a>, the <a href="../../../canary-greens-charholi-possession-date/">possession date</a>, the exact site address and what the star on each starting price includes. Use the <a href="../../../canary-greens-charholi-site-visit-guide/">site visit guide</a> to prepare your questions.</p>""",
   [P1 + "rera-details", "how-to-read-a-cost-sheet"], img="entrance")
 
 # ---------------------------------------------------------------- locality
