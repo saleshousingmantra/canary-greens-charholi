@@ -316,6 +316,7 @@ footer .cols>div:nth-child(3){text-align:right}
 .flogo{justify-content:flex-start}
 footer .disc{text-align:left}
 @media(max-width:960px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .cols>div:first-child{grid-column:1/-1}footer .cols>div:nth-child(2){text-align:left}footer .cols>div:nth-child(3){text-align:right}}
+.sk-cta .btn-line{background:linear-gradient(135deg,#7cc39a,#278252 55%,#1a5c3b);color:#fff;border:0}
 /*retrofit-a11y*/
 .todo{color:#14472e}
 .mbar button[data-intent="whatsapp"]{background:#157a3c!important;color:#fff!important}
