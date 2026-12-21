@@ -1,7 +1,7 @@
 {
 "/": {
-"date": "2026-12-20",
-"hash": "09e843e0f9bc03ff392f328a66b47cdc"
+"date": "2026-12-21",
+"hash": "5f63c6938d6dd150e6f4fe385a3b1170"
 },
 "/2-bhk-flats-in-charholi/": {
 "date": "2026-12-19",
@@ -20,16 +20,20 @@
 "hash": "9ef0f020f504c9f9847c51e7dcc2379e"
 },
 "/blog/buying-guides/": {
-"date": "2026-12-20",
-"hash": "826f2532acc329778f361bdb221b1db1"
+"date": "2026-12-21",
+"hash": "5667684f61665d82a41ac945b9944a16"
 },
 "/blog/buying-guides/2-bhk-vs-3-bhk-in-charholi/": {
 "date": "2026-12-19",
 "hash": "c34cf584ff3dafc12a8e28c447926fd2"
 },
+"/blog/buying-guides/carpet-area-vs-saleable-area/": {
+"date": "2026-12-21",
+"hash": "c9d016975e9647e75c6a1e75ba47e7d9"
+},
 "/blog/buying-guides/how-to-read-a-cost-sheet/": {
-"date": "2026-12-19",
-"hash": "44371d24258465ec05dff5ccb19614d0"
+"date": "2026-12-21",
+"hash": "88c87818fb1a2cd483ca14cc40bbe2e8"
 },
 "/blog/buying-guides/what-to-check-before-booking-a-flat/": {
 "date": "2026-12-20",
@@ -56,12 +60,12 @@
 "hash": "2485e3d4bfd2456b5f4276aee27b1237"
 },
 "/blog/canary-greens/canary-greens-charholi-floor-plans/": {
-"date": "2026-12-19",
-"hash": "13c8ded2dd37dc818bea42179600045d"
+"date": "2026-12-21",
+"hash": "8af9c31f4fd63063aba69a7a334e3080"
 },
 "/blog/canary-greens/canary-greens-charholi-location-connectivity/": {
-"date": "2026-12-20",
-"hash": "ed4abc30fc03f4a0ea22dc4232d88afa"
+"date": "2026-12-21",
+"hash": "9c5eb7c5afcdb5e1e4928396363eef75"
 },
 "/blog/canary-greens/canary-greens-charholi-overview/": {
 "date": "2026-12-19",
@@ -76,16 +80,20 @@
 "hash": "e46a04dedd6a4ea3eabd5711758b96ef"
 },
 "/blog/locality/": {
-"date": "2026-12-20",
-"hash": "cfe932cf2f71830f53ee4ad9a8e607ce"
+"date": "2026-12-21",
+"hash": "1f7d827daad3516bbf3b02b062618073"
 },
 "/blog/locality/charholi-locality-overview/": {
 "date": "2026-12-20",
 "hash": "2725e9aeb9d88deed10b36412cd85e98"
 },
+"/blog/locality/hospitals-near-canary-greens-charholi/": {
+"date": "2026-12-21",
+"hash": "d7c29bc868caba66b872948e185e03d0"
+},
 "/blog/locality/schools-near-canary-greens-charholi/": {
-"date": "2026-12-20",
-"hash": "8a331bef9849583580a3185a4a052d0c"
+"date": "2026-12-21",
+"hash": "b35fc9e656778fd2f8f7668bf7d37933"
 },
 "/canary-greens-charholi-possession-date/": {
 "date": "2026-12-19",
@@ -128,11 +136,11 @@
 "hash": "41d2fc416a8001e94e432ab9113ebcb6"
 },
 "/sitemap/": {
-"date": "2026-12-20",
-"hash": "9748e7266799113d4a59f2cb57d6d1d4"
+"date": "2026-12-21",
+"hash": "df7d844c1d61ceaddfd77b41f5a4e4c0"
 },
 "/total-flat-cost-calculator/": {
-"date": "2026-12-19",
-"hash": "2ae656f34d4f76067f611b5829c98129"
+"date": "2026-12-21",
+"hash": "b7fc15f723dbf822176eb6532d698850"
 }
 }
