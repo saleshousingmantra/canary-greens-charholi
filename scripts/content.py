@@ -551,3 +551,4 @@ G("locality", "it-hubs-and-connectivity-from-charholi", "IT Hubs, Airport & High
 # resolve the EMI placeholders used in the 2 vs 3 BHK guide, then attach calculators and keyword pages
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra.py"), encoding="utf8").read(), "extra.py", "exec"))
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content_more.py"), encoding="utf8").read(), "content_more.py", "exec"))
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides_dec25.py"), encoding="utf8").read(), "guides_dec25.py", "exec"))
